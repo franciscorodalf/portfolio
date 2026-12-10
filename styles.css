@@ -345,7 +345,7 @@ a:hover {
   margin:0 0 clamp(1.6rem,3vw,2.6rem);
   font-family:var(--disp);
   font-weight:600;
-  font-size:clamp(2.4rem,7.4cqw,6.4rem);
+  font-size:clamp(2.4rem,6.4cqw,5.4rem);
   line-height:1;
   letter-spacing:-0.045em;
   max-width:20ch;
@@ -367,6 +367,7 @@ a:hover {
 
 .hero__line {
   display:block;
+  text-wrap:balance;
   animation:paRise 0.9s 0.1s cubic-bezier(.2,.8,.2,1) both;
 }
 
@@ -435,7 +436,7 @@ a:hover {
 
 .facts {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  grid-template-columns:1fr 1fr 1.3fr 1fr;
   border-top:1px solid var(--line2);
   border-bottom:1px solid var(--line);
 }
@@ -1057,77 +1058,82 @@ a:hover {
 
 /* --- Estados: hover y focus ---
    Sin !important: los componentes ya viven en clases, así que la mayor
-   especificidad de :hover basta para ganar. */
-.nav__link:hover {
-  color:var(--tx);
-}
+   especificidad de :hover basta para ganar.
+   Todo el bloque va detrás de (hover:hover) and (pointer:fine): en pantallas
+   táctiles, sin este filtro, el primer toque dispara el color de :hover y se
+   queda pegado hasta tocar otro punto de la página (Safari iOS incluido). */
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover {
+    color:var(--tx);
+  }
 
-.icon-btn:hover {
-  color:var(--bg);
-  background:var(--ac);
-  border-color:var(--ac);
-  transform:translateY(-2px);
-}
+  .icon-btn:hover {
+    color:var(--bg);
+    background:var(--ac);
+    border-color:var(--ac);
+    transform:translateY(-2px);
+  }
 
-.lang-btn:hover {
-  border-color:var(--ac);
-  transform:translateY(-2px);
-}
+  .lang-btn:hover {
+    border-color:var(--ac);
+    transform:translateY(-2px);
+  }
 
-.btn-mini:hover {
-  background:var(--ac);
-  color:var(--bg);
-}
+  .btn-mini:hover {
+    background:var(--ac);
+    color:var(--bg);
+  }
 
-.btn:hover {
-  transform:translateY(-3px);
-  background:var(--ac);
-  color:var(--bg);
-}
+  .btn:hover {
+    transform:translateY(-3px);
+    background:var(--ac);
+    color:var(--bg);
+  }
 
-.btn--accent:hover {
-  transform:translateY(-3px);
-  box-shadow:0 5px 0 0 var(--tx);
-}
+  .btn--accent:hover {
+    transform:translateY(-3px);
+    box-shadow:0 5px 0 0 var(--tx);
+  }
 
-.tech-row:hover,
-.proj-row:hover {
-  background:var(--card);
-}
+  .tech-row:hover,
+  .proj-row:hover {
+    background:var(--card);
+  }
 
-.proj-row:hover .proj-mark {
-  background:var(--ac);
-  color:var(--bg);
-  border-color:var(--ac);
-}
+  .proj-row:hover .proj-mark {
+    background:var(--ac);
+    color:var(--bg);
+    border-color:var(--ac);
+  }
 
-.showcase__link:hover {
-  opacity:0.82;
-}
+  .showcase__link:hover {
+    opacity:0.82;
+  }
 
-.btn-sm:hover {
-  background:var(--ac);
-  color:var(--bg);
-  transform:translateY(-3px);
-}
+  .btn-sm:hover {
+    background:var(--ac);
+    color:var(--bg);
+    transform:translateY(-3px);
+  }
 
-.btn-ghost:hover {
-  border-color:var(--tx);
-  color:var(--tx);
-  transform:translateY(-3px);
-}
+  .btn-ghost:hover {
+    border-color:var(--tx);
+    color:var(--tx);
+    transform:translateY(-3px);
+  }
 
-.link-u:hover {
-  color:var(--ac);
-  border-color:var(--ac);
-}
+  .link-u:hover {
+    color:var(--ac);
+    border-color:var(--ac);
+  }
 
-.contact-row:hover {
-  color:var(--ac);
-}
+  .contact-row:hover {
+    color:var(--ac);
+  }
 
-.btn-submit:hover {
-  background:var(--ac);
+  .btn-submit:hover {
+    background:var(--ac);
+  }
 }
 
 .input:focus {
@@ -1221,7 +1227,7 @@ a:hover {
      los separadores verticales de una fila de cuatro columnas. Apilados, eso
      dejaba el primero pegado al borde y el resto sangrado. Aquí cada dato
      arranca en el mismo borde y se separa con una línea horizontal. */
-  .facts { column-gap: 1.3rem; }
+  .facts { grid-template-columns: 1fr; column-gap: 1.3rem; }
   .fact,
   .fact--first,
   .fact--last {
