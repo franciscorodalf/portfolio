@@ -204,6 +204,34 @@
     });
   }
 
+  /* --------------------------------------------------------- menú móvil */
+  function initMobileNav() {
+    var btn = root.querySelector('[data-menu]');
+    var panel = root.querySelector('[data-mobile-nav]');
+    if (!btn || !panel) return;
+
+    function close() {
+      panel.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', btn.getAttribute('data-menu-open'));
+    }
+    function open() {
+      panel.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', btn.getAttribute('data-menu-close'));
+    }
+
+    btn.addEventListener('click', function () {
+      if (panel.hidden) open(); else close();
+    });
+    Array.prototype.slice.call(panel.querySelectorAll('a')).forEach(function (a) {
+      a.addEventListener('click', close);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 820 && !panel.hidden) close();
+    });
+  }
+
   /* ---------------------------------------------------------- formulario */
   function initForm() {
     var form = root.querySelector('[data-form]');
@@ -398,6 +426,7 @@
   initVeil();
   initField();
   initPanels();
+  initMobileNav();
   initLang();
   initForm();
   initReveal();

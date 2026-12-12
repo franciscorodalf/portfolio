@@ -40,7 +40,7 @@
     "knowsAbout": ["Java", "Spring Boot", "TypeScript", "React Native", "SQL"]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <div id="root">
@@ -66,6 +66,9 @@
       <a class="nav__link" href="#trayectoria" data-en="Path">Trayectoria</a>
     </nav>
     <div class="header__actions">
+      <button class="menu-btn icon-btn" type="button" data-menu="" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú" data-menu-open="Abrir menú" data-menu-close="Cerrar menú">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
       <div class="header__social">
         <a class="icon-btn" href="https://github.com/franciscorodalf" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.18 9.06 7.59 10.53.56.1.76-.24.76-.53v-2.06c-3.09.67-3.74-1.32-3.74-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.43-2.21 1.14-2.99-.11-.28-.5-1.42.11-2.95 0 0 .94-.3 3.07 1.14a10.6 10.6 0 0 1 5.6 0c2.12-1.44 3.06-1.14 3.06-1.14.61 1.53.23 2.67.11 2.95.71.78 1.14 1.77 1.14 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.77.53 4.4-1.47 7.58-5.63 7.58-10.53C23.1 5.33 18.27.5 12 .5z"></path></svg>
@@ -80,6 +83,11 @@
       <button class="lang-btn" type="button" data-lang="" aria-label="Cambiar idioma"><span class="lang-pill is-on" data-lang-es="">ES</span><span class="lang-pill" data-lang-en="">EN</span></button>
       <a class="btn-mini" href="#contacto" data-en="Contact">Contacto</a>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+      <a class="nav__link" href="#stack">Stack</a>
+      <a class="nav__link" href="#proyectos" data-en="Work">Proyectos</a>
+      <a class="nav__link" href="#trayectoria" data-en="Path">Trayectoria</a>
+    </nav>
   </header>
 
   <canvas id="field"></canvas>
@@ -139,7 +147,7 @@
       </div>
       <div class="tech-row" data-tech="" data-reveal="">
         <img class="tech-icon" src="assets/icons/javascript.svg" loading="lazy" decoding="async" alt="">
-        <h3 class="tech-name">TypeScript / JavaScript</h3>
+        <h3 class="tech-name">TypeScript · JavaScript</h3>
         <p class="text-sm" data-en="Web interfaces, API consumption and the most recent products: Really and AURA.">Interfaces web, consumo de APIs y los proyectos más recientes: Really y AURA.</p>
         <span class="tag tag--accent" data-en="Core">Núcleo</span>
       </div>
@@ -366,6 +374,6 @@
     <a class="footer__top" href="#top" data-en="Back to top ↑">Volver arriba ↑</a>
   </footer>
 </div>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

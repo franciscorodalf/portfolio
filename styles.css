@@ -181,6 +181,7 @@ a:hover {
   right:0;
   z-index:90;
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
   gap:1rem;
@@ -293,6 +294,40 @@ a:hover {
   letter-spacing:0.08em;
   text-transform:uppercase;
   transition:background 0.2s ease;
+}
+
+/* --- Menú móvil ---
+   Sustituye a .nav, oculta por debajo de 820px. Es un botón más en
+   .header__actions que despliega .mobile-nav como fila propia dentro de la
+   misma cabecera fija, gracias al flex-wrap de .site-header: así no hace
+   falta calcular su posición a mano. */
+.menu-btn {
+  display:none;
+  cursor:pointer;
+}
+
+.mobile-nav {
+  display:none;
+  flex-direction:column;
+  flex-basis:100%;
+  width:100%;
+  margin-top:0.7rem;
+  padding-top:0.3rem;
+  border-top:1px solid var(--line);
+}
+
+.mobile-nav:not([hidden]) {
+  display:flex;
+}
+
+.mobile-nav .nav__link {
+  display:block;
+  padding:0.85rem 0.1rem;
+  border-bottom:1px solid var(--line);
+}
+
+.mobile-nav .nav__link:last-child {
+  border-bottom:0;
 }
 
 
@@ -645,8 +680,9 @@ a:hover {
 .showcase__frame {
   position:relative;
   overflow:hidden;
-  background:var(--card);
-  aspect-ratio:30/9;
+  background:rgba(255,255,255,0.72);
+  border:1px solid var(--line);
+  aspect-ratio:21/9;
   display:grid;
   place-items:center;
 }
@@ -661,8 +697,8 @@ a:hover {
 }
 
 .showcase__img {
-  width:min(30%,17rem);
-  max-height:66%;
+  width:min(42%,21rem);
+  max-height:72%;
   height:auto;
   object-fit:contain;
   mix-blend-mode:multiply;
@@ -1155,6 +1191,27 @@ a:hover {
   .nav,
   .header__social {
     display: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+    flex: none;
+  }
+
+  /* El botón de menú añade un elemento más a una fila ya ajustada: por
+     debajo de ~400px, marca + menú + idioma + contacto no cabían en una
+     línea y la cabecera se partía en dos filas permanentes. Aquí la marca
+     cede primero (se trunca con "…") antes que partir la fila. */
+  .brand {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header__actions {
+    flex: none;
   }
 
   /* El retrato se oculta en vertical: ocupaba unos 350px antes de la primera
