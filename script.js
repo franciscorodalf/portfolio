@@ -254,7 +254,7 @@
         return;
       }
       window.location.href = 'mailto:franciscoyarielrodriguezalfons@gmail.com?subject=' +
-        encodeURIComponent('Portfolio — ' + name) + '&body=' +
+        encodeURIComponent('Portfolio · ' + name) + '&body=' +
         encodeURIComponent(msg + '\n\n' + name + ' · ' + email);
       if (note) {
         note.textContent = lang === 'en'
