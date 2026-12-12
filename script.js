@@ -326,21 +326,22 @@
     var rows = Array.prototype.slice.call(root.querySelectorAll('[data-proj]'));
     var labelers = [];
 
-    rows.forEach(function (row) {
+    rows.forEach(function (row, i) {
       var panel = row.nextElementSibling;
       if (!panel || !panel.hasAttribute('data-panel')) return;
 
-      row.style.cursor = 'pointer';
-      row.setAttribute('role', 'button');
-      row.setAttribute('tabindex', '0');
-      row.setAttribute('aria-expanded', 'false');
+      var panelId = 'proj-panel-' + i;
+      panel.id = panelId;
 
-      var mark = document.createElement('span');
+      var mark = document.createElement('button');
+      mark.type = 'button';
       mark.className = 'proj-mark';
-      mark.setAttribute('aria-hidden', 'true');
+      mark.setAttribute('aria-expanded', 'false');
+      mark.setAttribute('aria-controls', panelId);
       var markText = document.createElement('span');
       var markIcon = document.createElement('span');
       markIcon.className = 'proj-mark__icon';
+      markIcon.setAttribute('aria-hidden', 'true');
       markIcon.textContent = '+';
       mark.appendChild(markText);
       mark.appendChild(markIcon);
@@ -379,17 +380,12 @@
             { duration: 420, easing: ease }
           );
         }
-        row.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mark.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
 
+      mark.addEventListener('click', toggle);
       row.addEventListener('click', function (e) {
-        if (e.target.closest && e.target.closest('a')) return;
-        toggle();
-      });
-      row.addEventListener('keydown', function (e) {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        if (e.target.closest && e.target.closest('a')) return;
-        e.preventDefault();
+        if (e.target.closest && e.target.closest('a, button')) return;
         toggle();
       });
       window.addEventListener('resize', setH);

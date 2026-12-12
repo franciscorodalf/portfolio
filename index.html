@@ -12,7 +12,11 @@
   <meta property="og:image" content="https://franciscorodalf.github.io/portfolio/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Francisco Yariel Rodríguez Alfonso">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Francisco Yariel Rodríguez Alfonso · Desarrollador multiplataforma y móvil">
+  <meta name="twitter:description" content="Java, Spring Boot, TypeScript y SQL. 2º de DAM en Tenerife, Erasmus en Bowwe (Polonia). Seis proyectos, de mensajería cifrada a juegos.">
   <meta name="twitter:image" content="https://franciscorodalf.github.io/portfolio/assets/og-image.png">
   <link rel="canonical" href="https://franciscorodalf.github.io/portfolio/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232447C4'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='38' fill='%23FFFFFF' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
@@ -40,13 +44,13 @@
     "knowsAbout": ["Java", "Spring Boot", "TypeScript", "React Native", "SQL"]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 <div id="root">
   <a class="skip-link" href="#top">Saltar al contenido</a>
 
-  <div class="veil" data-veil="">
+  <div class="veil" data-veil="" aria-hidden="true">
     <div class="veil__name">Francisco Yariel</div>
     <div class="veil__track">
       <div class="veil__bar" data-veil-bar=""></div>
@@ -90,12 +94,12 @@
     </nav>
   </header>
 
-  <canvas id="field"></canvas>
+  <canvas id="field" aria-hidden="true"></canvas>
 
   <section class="hero" id="top" tabindex="-1">
     <div class="hero__inner">
       <div class="hero__portrait" aria-hidden="false">
-        <img class="hero__portrait-img" src="./assets/francisco.jpg" width="1100" height="1467" decoding="async" loading="lazy" alt="Retrato de Francisco Yariel Rodríguez Alfonso">
+        <img class="hero__portrait-img" src="./assets/francisco.jpg" width="900" height="1200" decoding="async" fetchpriority="high" alt="Retrato de Francisco Yariel Rodríguez Alfonso">
       </div>
       <h1 class="hero__title">
         <span class="hero__mask"><span class="hero__line" data-en="I build desktop, web">Desarrollo aplicaciones</span></span>
@@ -210,7 +214,7 @@
     <div class="showcase" data-reveal="">
       <div class="showcase__frame" data-parallax="">
         <a class="showcase__link" href="https://github.com/Hermnet/Hermnet" target="_blank" rel="noopener" aria-label="Ver el repositorio de Hermnet en GitHub" data-parallax-inner="">
-          <img class="showcase__img" src="./assets/hermnet-logo.png" width="1280" height="698" loading="lazy" decoding="async" alt="Logotipo de Hermnet">
+          <img class="showcase__img" src="./assets/hermnet-logo.webp" width="1280" height="698" loading="lazy" decoding="async" alt="Logotipo de Hermnet">
         </a>
       </div>
     </div>
@@ -230,7 +234,7 @@
         </ul>
         <ul class="flagship__stack stack-list"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Spring Boot</li><li>PostgreSQL</li><li>Odoo 17</li><li>SQLite</li></ul>
         <div class="btn-row">
-          <a class="btn-sm" href="https://hermnet.github.io/Hermnet-Web/" target="_blank" rel="noopener" data-en="Official site ↗">Web oficial ↗</a>
+          <a class="btn-sm" href="https://hermnet.github.io/Hermnet-Web/" target="_blank" rel="noopener" data-en="Official site <span aria-hidden=&quot;true&quot;>↗</span>">Web oficial <span aria-hidden="true">↗</span></a>
           <a class="btn-ghost" href="https://github.com/Hermnet/Hermnet" target="_blank" rel="noopener" data-en="Code">Código</a>
         </div>
       </div>
@@ -239,7 +243,7 @@
     <div class="proj-row" data-proj="" data-reveal="">
       <h3 class="proj-name">AURA</h3>
       <p class="text-sm" data-en="Streetwear e-commerce with an AI shopping assistant and a full admin panel for inventory and suppliers. Next.js · Supabase · Groq.">E-commerce de streetwear con asistente de compra por IA y panel de administración completo de inventario y proveedores. Next.js · Supabase · Groq.</p>
-      <span class="proj-links"><a class="link-u" href="https://tiendawithia.vercel.app" target="_blank" rel="noopener">Demo ↗</a><a class="link-u link-u--muted" href="https://github.com/franciscorodalf/Tienda-IA" target="_blank" rel="noopener" data-en="Code">Código</a></span>
+      <span class="proj-links"><a class="link-u" href="https://tiendawithia.vercel.app" target="_blank" rel="noopener">Demo <span aria-hidden="true">↗</span></a><a class="link-u link-u--muted" href="https://github.com/franciscorodalf/Tienda-IA" target="_blank" rel="noopener" data-en="Code">Código</a></span>
     </div>
     <div class="panel" data-panel="">
       <div class="panel__inner">
@@ -263,7 +267,7 @@
     <div class="proj-row" data-proj="" data-reveal="">
       <h3 class="proj-name">SafeInvestor</h3>
       <p class="text-sm" data-en="Web app for income, expenses and saving goals, with dashboards, PDF/CSV export and installable as a PWA. Spring Boot · PostgreSQL.">Aplicación web de ingresos, gastos y metas de ahorro, con paneles con gráficas, exportación a PDF/CSV e instalable como PWA. Spring Boot · PostgreSQL.</p>
-      <span class="proj-links"><a class="link-u" href="https://safeinvestor.onrender.com" target="_blank" rel="noopener" data-en="Demo ↗">Demo ↗</a><a class="link-u link-u--muted" href="https://github.com/franciscorodalf/SafeInvestor" target="_blank" rel="noopener" data-en="Code">Código</a></span>
+      <span class="proj-links"><a class="link-u" href="https://safeinvestor.onrender.com" target="_blank" rel="noopener" data-en="Demo <span aria-hidden=&quot;true&quot;>↗</span>">Demo <span aria-hidden="true">↗</span></a><a class="link-u link-u--muted" href="https://github.com/franciscorodalf/SafeInvestor" target="_blank" rel="noopener" data-en="Code">Código</a></span>
     </div>
     <div class="panel" data-panel="">
       <div class="panel__inner">
@@ -337,20 +341,21 @@
           </a>
           <a class="contact-row" href="https://github.com/franciscorodalf" target="_blank" rel="noopener">
             <span class="label-mono">GitHub</span>
-            <span class="contact-row__value">@franciscorodalf ↗</span>
+            <span class="contact-row__value">@franciscorodalf <span aria-hidden="true">↗</span></span>
           </a>
           <a class="contact-row" href="https://www.linkedin.com/in/francisco-yariel-rodriguez-alfonso-1569b1371" target="_blank" rel="noopener">
             <span class="label-mono">LinkedIn</span>
-            <span class="contact-row__value">Francisco Y. Rodríguez ↗</span>
+            <span class="contact-row__value">Francisco Y. Rodríguez <span aria-hidden="true">↗</span></span>
           </a>
           <a class="contact-row" href="assets/CV_Francisco_Rodriguez_Alfonso.pdf" download="CV-Francisco-Rodriguez-Alfonso.pdf">
             <span class="label-mono">CV</span>
-            <span class="contact-row__value" data-en="Download PDF ↗">Descargar PDF ↗</span>
+            <span class="contact-row__value" data-en="Download PDF <span aria-hidden=&quot;true&quot;>↗</span>">Descargar PDF <span aria-hidden="true">↗</span></span>
           </a>
         </div>
       </div>
 
       <form class="form" data-form="">
+        <p class="text-sm" data-en="This opens your own mail client with the message ready — it isn't sent from here.">Esto abre tu propio cliente de correo con el mensaje listo — no se envía desde aquí.</p>
         <label class="field">
           <span class="label-mono" data-en="Name">Nombre</span>
           <input class="input" type="text" name="name" autocomplete="name" required>
@@ -364,16 +369,16 @@
           <textarea class="input input--area" name="message" rows="5" required></textarea>
         </label>
         <button class="btn-submit" type="submit" data-en="Send message">Enviar mensaje</button>
-        <p class="form-note" data-form-note="" data-en="Opens your mail client with the message ready to send.">Abre tu cliente de correo con el mensaje listo para enviar.</p>
+        <p class="form-note" data-form-note="" role="status" aria-live="polite" data-en="Opens your mail client with the message ready to send.">Abre tu cliente de correo con el mensaje listo para enviar.</p>
       </form>
     </div>
   </section>
 
   <footer class="site-footer">
     <p class="footer__copy">© 2026 Francisco Yariel Rodríguez Alfonso</p>
-    <a class="footer__top" href="#top" data-en="Back to top ↑">Volver arriba ↑</a>
+    <a class="footer__top" href="#top" data-en="Back to top <span aria-hidden=&quot;true&quot;>↑</span>">Volver arriba <span aria-hidden="true">↑</span></a>
   </footer>
 </div>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
